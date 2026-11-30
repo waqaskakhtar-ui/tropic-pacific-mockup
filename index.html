@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tropic&amp;pacific — Southern California Swimwear &amp; Coastal Apparel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #111111;
+      --muted: #6E6E6E;
+      --faint: #C4C4C4;
+      --border: #EAEAEA;
+      --btn: #FF8150;       /* Tropic Pacific Sunset Coral */
+      --coral: #FF8150;
+      --aqua: #5ECEF6;      /* Tropic Pacific Tropical Aqua */
+      --sun: #FCE397;       /* Tropic Pacific Sun Gold */
+      --tint-aqua: #F4FBFE;
+      --tint-warm: #FFF8F4;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Top Announcement Bar (Vibrant Coastal Gradient) */
+    .topbar {
+      height: 32px;
+      background: linear-gradient(90deg, #0A1822 0%, #15435B 50%, #0A1822 100%);
+      color: var(--sun);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Header (Always clearly visible from the start with frosted white glass) */
+    .header-wrap {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 400;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+    .header-wrap.overlay-top,
+    .header-wrap.solid,
+    .header-wrap.scrolled,
+    .header-wrap.mega-open {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.05);
+    }
+
+    /* Hero Multi-Edit Reel */
+    .hero-reel-video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transition: opacity 0.65s ease;
+      filter: saturate(1.14) contrast(1.04);
+    }
+    .hero-reel-video.active { opacity: 1; }
+    .reel-hud {
+      position: absolute; left: 24px; bottom: 26px; right: 24px; z-index: 5;
+      display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+    }
+    .reel-tag {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #FFFFFF; background: rgba(0,0,0,0.45); backdrop-filter: blur(8px);
+      padding: 5px 12px; width: fit-content; border-radius: 999px;
+    }
+    .reel-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 240px; }
+    .reel-bar { height: 2.5px; background: rgba(255,255,255,0.35); overflow: hidden; border-radius: 99px; }
+    .reel-bar.active { background: var(--coral); }
+
+    .site-header {
+      padding: 16px 28px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    .nav-left { display: flex; align-items: center; gap: 26px; }
+    .nav-right { justify-self: end; display: flex; align-items: center; gap: 24px; }
+    .nav-link {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity .2s;
+      white-space: nowrap;
+    }
+    .nav-link:hover { opacity: 0.6; }
+
+    .brand-wordmark {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: inherit;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .nav-link.active-pill { background: #111111; color: #FFFFFF !important; padding: 7px 14px; }
+
+    /* Mega Dropdown (Previous 3x2 + 2 Visual Cards & 4-Col Visual Grid) */
+    .mega-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: #FFFFFF;
+      color: var(--ink);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.1);
+      padding: 34px 28px 38px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+    }
+    .mega-panel.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+    .mega-shop-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: start; }
+    .mega-links-wrap { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+    .mega-cols-3x2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 24px; }
+    .mega-col h4 { font-family: var(--font-serif); font-size: 19px; font-weight: 500; margin-bottom: 10px; color: var(--ink); }
+    .mega-col a {
+      display: block; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); padding: 4px 0; cursor: pointer; transition: color .18s, transform .18s;
+    }
+    .mega-col a:hover { color: var(--coral); transform: translateX(3px); }
+    .mega-shop-all {
+      border-top: 1px solid var(--ink); padding-top: 14px; display: flex; justify-content: space-between;
+      align-items: center; font-size: 11.5px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.12em; cursor: pointer; color: var(--ink); transition: color .2s;
+    }
+    .mega-shop-all:hover { color: var(--coral); }
+    .mega-right-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .mega-visual-card { cursor: pointer; }
+    .mega-visual-img { aspect-ratio: 1 / 1; background: #F6F6F6; overflow: hidden; margin-bottom: 10px; }
+    .mega-visual-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; display: block; }
+    .mega-visual-card:hover .mega-visual-img img { transform: scale(1.05); }
+    .mega-visual-foot { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-serif); font-size: 18px; }
+    .mega-visual-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+    .mega-4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    /* Floating View Switcher */
+    .floating-switcher {
+      position: fixed; bottom: 18px; right: 18px; z-index: 600;
+      background: rgba(17,17,17,0.9); backdrop-filter: blur(10px);
+      padding: 4px; border-radius: 999px; display: flex; gap: 3px;
+    }
+    .view-tab {
+      border: none; background: transparent; color: rgba(255,255,255,0.7);
+      padding: 6px 12px; border-radius: 999px; font-family: var(--font-sans);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+    }
+    .view-tab.active { background: #FFFFFF; color: #111111; }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* 1. 50/50 SPLIT HERO (Exact Frame 01 Replica) */
+    .split-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: calc(100vh - 32px);
+      min-height: 640px;
+      width: 100%;
+    }
+    .hero-half { position: relative; overflow: hidden; height: 100%; }
+    .hero-half img,
+    .hero-half video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-half.bw video { filter: saturate(1.14) contrast(1.04); }
+    .hero-half.color::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(16, 43, 63, 0.48) 100%);
+    }
+    .hero-overlay-copy {
+      position: absolute;
+      left: clamp(24px, 3vw, 48px);
+      bottom: clamp(32px, 5vh, 56px);
+      z-index: 2;
+      color: #FFFFFF;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--sun);
+      font-weight: 600;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+    .btn-sharp {
+      display: inline-block;
+      background: var(--coral);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px 30px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .25s ease, transform .25s ease;
+    }
+    .btn-sharp:hover { background: #111111; transform: translateY(-2px); }
+
+    /* 2. BESTSELLER 4-COLUMN GRID (Exact Frames 06 & 14) */
+    .sec-pad { padding: 52px 24px; }
+    .sec-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 22px;
+    }
+    .serif-h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 2.4vw, 2.3rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+    .view-all-link {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .view-all-link:hover { text-decoration: underline; }
+
+    .mb-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .mb-card { cursor: pointer; }
+    .mb-media {
+      aspect-ratio: 3 / 4.2;
+      background: #F6F6F6;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .mb-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mb-card:hover .mb-media img { transform: scale(1.04); }
+    .mb-new-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+    }
+    .mb-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .mb-meta-cat { color: var(--muted); font-size: 10.5px; white-space: nowrap; }
+    .mb-price { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* 3. CATEGORY STACK + LARGE SPLIT PHOTO (Exact Frame 24) */
+    .cat-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--border);
+      min-height: 620px;
+      background: var(--tint-aqua);
+    }
+    .cat-stack-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      gap: 6px;
+    }
+    .cat-stack-item {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.2vw, 4rem);
+      font-weight: 400;
+      line-height: 1.08;
+      color: #B4CED9;
+      cursor: pointer;
+      transition: color .25s ease;
+      position: relative;
+      display: inline-block;
+    }
+    .cat-stack-item sup {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      vertical-align: super;
+      margin-left: 4px;
+    }
+    .cat-stack-item.active,
+    .cat-stack-item:hover { color: var(--coral); }
+    .cat-split-right { position: relative; overflow: hidden; min-height: 540px; }
+    .cat-split-right img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .35s ease; }
+
+    /* 4. EDITORIAL SENTENCE + HALF-SPLIT 2-PRODUCT GRID (Exact Frame 34) */
+    .editorial-quote-band {
+      padding: 56px 24px 48px;
+      border-top: 1px solid var(--border);
+      background: var(--tint-warm);
+    }
+    .eq-eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); font-weight: 600; margin-bottom: 12px; }
+    .eq-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.3vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.28;
+      max-width: 680px;
+    }
+    .eq-text a { color: var(--coral); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+    .half-lookbook-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--border);
+    }
+    .hl-left { overflow: hidden; min-height: 580px; }
+    .hl-left img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hl-right { padding: 36px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start; }
+
+    /* 5. FEATURE COLLECTION SPLIT + TEXTURE STORY (Exact Frames 46 & 50) */
+    .feature-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--border);
+    }
+    .fs-copy {
+      padding: 64px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .fs-copy p { font-size: 13.5px; color: var(--muted); max-width: 420px; line-height: 1.6; }
+    .underline-cta {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; width: fit-content; margin-top: 8px;
+    }
+    .fs-photo { min-height: 520px; overflow: hidden; }
+    .fs-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fs-story-center {
+      padding: 64px 48px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px;
+    }
+    .fs-story-center p {
+      font-family: var(--font-serif); font-size: clamp(1.3rem, 1.8vw, 1.65rem);
+      line-height: 1.4; max-width: 440px;
+    }
+
+    /* 6. HORIZONTAL COLLECTIONS STRIP (Exact Frames 50 & 56) */
+    .col-strip-sec { padding: 56px 24px 72px; border-top: 1px solid var(--border); }
+    .col-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .col-strip-card {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden; cursor: pointer; background: #111;
+    }
+    .col-strip-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .col-strip-card:hover img { transform: scale(1.05); }
+    .col-strip-card::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.28); }
+    .col-strip-overlay {
+      position: absolute; inset: 0; z-index: 2; color: #FFFFFF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px;
+    }
+    .col-strip-overlay small { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; opacity: 0.9; }
+    .col-strip-overlay h3 { font-family: var(--font-serif); font-size: 24px; font-weight: 400; }
+
+    /* 7. SOCIAL BOX + GIANT WORDMARK FOOTER (Exact Frames 56 & 61) */
+    .social-box-wrap { padding: 40px 24px 56px; display: flex; justify-content: center; background: linear-gradient(180deg, #FFFFFF 0%, var(--tint-aqua) 100%); }
+    .social-box {
+      border: 1px solid var(--aqua); background: #FFFFFF; padding: 30px 58px; text-align: center;
+      box-shadow: 0 12px 32px rgba(94, 206, 246, 0.14);
+    }
+    .social-box h3 { font-family: var(--font-serif); font-size: 24px; font-weight: 400; margin-bottom: 14px; }
+    .social-links { display: flex; gap: 22px; justify-content: center; }
+    .social-links a { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); text-underline-offset: 4px; }
+
+    footer.mb-footer { padding: 0 24px 28px; background: #FFFFFF; color: var(--ink); }
+    .giant-wordmark {
+      font-family: var(--font-serif);
+      font-size: clamp(3.8rem, 13.8vw, 14rem);
+      font-weight: 300;
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      text-align: center;
+      margin-bottom: 42px;
+      user-select: none;
+    }
+    .footer-cols-wrap {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr 0.6fr;
+      gap: 40px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-bio { font-size: 12.5px; color: var(--muted); max-width: 340px; line-height: 1.65; }
+    .footer-col h4 { font-family: var(--font-serif); font-size: 20px; font-weight: 400; margin-bottom: 14px; }
+    .footer-col a {
+      display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none; padding: 4px 0; cursor: pointer;
+    }
+    .footer-col a:hover { text-decoration: underline; }
+    .footer-bottom-bar {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* COLLECTION PAGE (Exact Minimalist Replica) */
+    .col-banner-top {
+      padding: 108px 24px 36px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .col-filter-bar {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .col-tabs { display: flex; flex-wrap: wrap; gap: 20px; }
+    .col-tab {
+      background: none; border: none; font-family: var(--font-sans);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); cursor: pointer; padding: 4px 0; border-bottom: 1px solid transparent;
+    }
+    .col-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+    .col-sort-select {
+      border: 1px solid var(--border); background: #FFFFFF; padding: 7px 12px;
+      font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* PDP & INNER PAGES (Unified with Serif + Sans Typography) */
+    .pdp-wrap {
+      padding: 104px 24px 72px;
+      display: grid;
+      grid-template-columns: minmax(0, 820px) minmax(0, 420px);
+      justify-content: center;
+      gap: 48px;
+      align-items: start;
+    }
+    .pdp-gallery { display: grid; grid-template-columns: 78px 1fr; gap: 14px; align-items: start; }
+    .pdp-thumbs { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .pdp-thumb { aspect-ratio: 3 / 4; overflow: hidden; cursor: pointer; border: 1px solid transparent; }
+    .pdp-thumb.active { border-color: var(--ink); }
+    .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pdp-main { aspect-ratio: 3 / 4; overflow: hidden; background: #F6F6F6; }
+    .pdp-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pdp-box { display: grid; gap: 14px; }
+    .pdp-title { font-family: var(--font-serif); font-size: 36px; font-weight: 400; line-height: 1.08; }
+    .pdp-price { font-size: 16px; color: var(--muted); }
+    .pdp-desc { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+    .size-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .size-btn {
+      border: 1px solid var(--border); background: #FFFFFF; padding: 10px 0;
+      font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; cursor: pointer;
+    }
+    .size-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .pdp-acc { border-top: 1px solid var(--border); margin-top: 8px; }
+    .pdp-acc details { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .pdp-acc summary { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+    .pdp-acc p { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 1024px) {
+      .split-hero, .cat-split, .half-lookbook-split, .feature-split, .pdp-wrap, .footer-cols-wrap { grid-template-columns: 1fr; }
+      .mb-grid-4, .col-strip-grid, .mega-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-left { display: none; }
+    }
+    @media (max-width: 560px) {
+      .mb-grid-4, .col-strip-grid, .hl-right { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">FREE US SHIPPING OVER $125 &bull; MADE IN USA SWIMWEAR &amp; COASTAL APPAREL</div>
+
+  <div class="header-wrap overlay-top" id="header-wrap" onmouseleave="closeAllMega()">
+    <header class="site-header">
+      <nav class="nav-left">
+        <a class="nav-link" onmouseenter="openMega('shop', this)" onclick="goCat('all')">Collection</a>
+        <a class="nav-link" onclick="switchView('events', document.querySelectorAll('.view-tab')[3])">Events</a>
+        <a class="nav-link" onclick="goCat('court')">Tennis &amp; Golf</a>
+      </nav>
+      <div class="brand-wordmark" onclick="switchView('home', document.querySelectorAll('.view-tab')[0])" style="font-weight:300;">
+        tropic<span style="color:var(--coral);">&amp;</span>pacific
+      </div>
+      <div class="nav-right">
+        <a class="nav-link" onmouseenter="openMega('about', this)" onclick="switchView('about', document.querySelectorAll('.view-tab')[4])">The Label</a>
+        <a class="nav-link" onmouseenter="closeAllMega()" onclick="goCat('all')">Search</a>
+        <a class="nav-link" onmouseenter="closeAllMega()" onclick="openPDP(0)">Bag (<span id="bag-count">0</span>)</a>
+      </div>
+    </header>
+
+    <div class="mega-panel" id="mega-shop">
+      <div class="mega-shop-grid">
+        <div class="mega-links-wrap">
+          <div class="mega-cols-3x2">
+            <div class="mega-col">
+              <h4>Hoodies &amp; Fleece</h4>
+              <a onclick="goCat('hoodies')">Tropic Surf 430g Hoodie</a>
+              <a onclick="goCat('hoodies')">California Sunfade Hoodie</a>
+              <a onclick="goCat('hoodies')">Coastal Crewnecks</a>
+            </div>
+            <div class="mega-col">
+              <h4>Tropic Swim</h4>
+              <a onclick="goCat('swim')">Triangle Bikini Tops</a>
+              <a onclick="goCat('swim')">Brazilian Bikini Bottoms</a>
+              <a onclick="goCat('swim')">UPF Rashguards</a>
+            </div>
+            <div class="mega-col">
+              <h4>Tees, Tanks &amp; Crops</h4>
+              <a onclick="goCat('tees')">Snow Washed Crop Top</a>
+              <a onclick="goCat('tees')">Tropic Swim Tank Top</a>
+              <a onclick="goCat('tees')">Pan Pacific Event Tee</a>
+            </div>
+            <div class="mega-col">
+              <h4>Shorts &amp; Skirts</h4>
+              <a onclick="goCat('shorts')">Tropic Pacific Sport Skirt</a>
+              <a onclick="goCat('shorts')">High Waist Biker Shorts</a>
+            </div>
+            <div class="mega-col">
+              <h4>Tennis &amp; Golf</h4>
+              <a onclick="goCat('court')">Pleated Court Skirts</a>
+              <a onclick="goCat('court')">Stretch Golf Polos</a>
+            </div>
+            <div class="mega-col">
+              <h4>Hats &amp; Accessories</h4>
+              <a onclick="goCat('accessories')">Tropic Pacific Caps</a>
+              <a onclick="goCat('accessories')">Roseland Sun Eyewear</a>
+            </div>
+          </div>
+          <div class="mega-shop-all" onclick="goCat('all')">
+            <span>SHOP ALL PRODUCTS</span>
+            <span>&rarr;</span>
+          </div>
+        </div>
+        <div class="mega-right-2">
+          <div class="mega-visual-card" onclick="closeAllMega(); openPDP(0)">
+            <div class="mega-visual-img"><img src="https://tropicpacific.com/cdn/shop/files/21e090eabdde4d738acf1f6ccc34399d_1600x.png?v=1792958841" alt="Hoodie"></div>
+            <div class="mega-visual-foot"><span>Tropic Surf 430g Hoodie</span><span>&rarr;</span></div>
+            <div class="mega-visual-sub">Heavyweight Cotton &bull; $57.94</div>
+          </div>
+          <div class="mega-visual-card" onclick="goCat('swim')">
+            <div class="mega-visual-img"><img src="https://tropicpacific.com/cdn/shop/products/Soph_Tropic-200_1600x.JPG?v=1657317588" alt="Swim"></div>
+            <div class="mega-visual-foot"><span>Athlete-Tested Swim</span><span>&rarr;</span></div>
+            <div class="mega-visual-sub">Made in the USA &bull; Nylon Lycra</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mega-panel" id="mega-about">
+      <div class="mega-4-grid">
+        <div class="mega-visual-card" onclick="closeAllMega(); switchView('about', document.querySelectorAll('.view-tab')[4])">
+          <div class="mega-visual-img"><img src="https://tropicpacific.com/cdn/shop/files/about-us_fe88ae6b-851c-4904-9245-1b218d3eb03c_1600x.png?v=1652475333" alt="About"></div>
+          <div class="mega-visual-foot"><span>About Tropic Pacific</span><span>&rarr;</span></div>
+        </div>
+        <div class="mega-visual-card" onclick="closeAllMega(); switchView('events', document.querySelectorAll('.view-tab')[3])">
+          <div class="mega-visual-img"><img src="https://tropicpacific.com/cdn/shop/articles/TropicBrooke_541b18a4-3be7-4a3f-b4ab-f9a95a77db6e_1600x.jpg?v=1791763784" alt="Volleyball"></div>
+          <div class="mega-visual-foot"><span>Beach Volleyball Events</span><span>&rarr;</span></div>
+        </div>
+        <div class="mega-visual-card" onclick="closeAllMega(); switchView('events', document.querySelectorAll('.view-tab')[3])">
+          <div class="mega-visual-img"><img src="https://tropicpacific.com/cdn/shop/articles/SURFING2_814bd9ee-0635-4bea-9acb-e97cdd266059_1600x.jpg?v=1791258443" alt="Surf Series"></div>
+          <div class="mega-visual-foot"><span>Tropic Pacific Surf Series</span><span>&rarr;</span></div>
+        </div>
+        <div class="mega-visual-card" onclick="closeAllMega(); openPDP(0)">
+          <div class="mega-visual-img"><img src="https://tropicpacific.com/cdn/shop/files/18255164637867583336_2048_1600x.jpg?v=1692322828" alt="Returns"></div>
+          <div class="mega-visual-foot"><span>15-Day Return Policy</span><span>&rarr;</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 1: HOMEPAGE (Exact Frame-by-Frame Replica) -->
+  <main id="view-home" class="view-section active">
+    <!-- 1. 50/50 Split Hero (Frame 01) -->
+    <section class="split-hero">
+      <div class="hero-half bw">
+        <video class="hero-reel-video active" autoplay muted loop playsinline data-label="01 / BEACH PARTY &amp; EVENTS">
+          <source src="./assets/reel-1.mp4" type="video/mp4">
+        </video>
+        <video class="hero-reel-video" autoplay muted loop playsinline data-label="02 / SURF SERIES">
+          <source src="./assets/reel-2.mp4" type="video/mp4">
+        </video>
+        <video class="hero-reel-video" autoplay muted loop playsinline data-label="03 / CALIFORNIA SUNSET">
+          <source src="./assets/reel-3.mp4" type="video/mp4">
+        </video>
+        <div class="reel-hud">
+          <span class="reel-tag" id="reel-label">01 / BEACH PARTY &amp; EVENTS</span>
+          <div class="reel-bars">
+            <div class="reel-bar active"></div>
+            <div class="reel-bar"></div>
+            <div class="reel-bar"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-half color">
+        <img src="./assets/hero-model.jpg" alt="Tropic Pacific Coastal Model">
+        <div class="hero-overlay-copy">
+          <div class="hero-eyebrow gs-hero">SOUTHERN CALIFORNIA SWIM &amp; APPAREL</div>
+          <h1 class="hero-title gs-hero">COASTAL IS FOREVER</h1>
+          <button class="btn-sharp gs-hero" onclick="goCat('all')">SHOP NOW</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Bestseller 4-Column Grid (Frames 06 & 14) -->
+    <section class="sec-pad">
+      <div class="sec-head-row gs-reveal">
+        <h2 class="serif-h2">Bestseller</h2>
+        <a class="view-all-link" onclick="goCat('all')">VIEW ALL</a>
+      </div>
+      <div class="mb-grid-4">
+        <article class="mb-card gs-card" onclick="openPDP(0)">
+          <div class="mb-media">
+            <img src="https://tropicpacific.com/cdn/shop/files/21e090eabdde4d738acf1f6ccc34399d_1600x.png?v=1792958841" alt="Tropic Surf Heavyweight Hoodie">
+            <span class="mb-new-tag">NEW</span>
+          </div>
+          <div class="mb-meta-top"><span>TROPIC SURF 430G HOODIE</span><span class="mb-meta-cat">HOODIE</span></div>
+          <div class="mb-price">$57.94</div>
+        </article>
+
+        <article class="mb-card gs-card" onclick="openPDP(2)">
+          <div class="mb-media">
+            <img src="https://tropicpacific.com/cdn/shop/products/LondonLilac2_1_1600x.jpg?v=1657316844" alt="Triangle Bikini Top">
+            <span class="mb-new-tag">NEW</span>
+          </div>
+          <div class="mb-meta-top"><span>TRIANGLE BIKINI TOP</span><span class="mb-meta-cat">TROPIC SWIM</span></div>
+          <div class="mb-price">$49.00</div>
+        </article>
+
+        <article class="mb-card gs-card" onclick="openPDP(6)">
+          <div class="mb-media">
+            <img src="https://tropicpacific.com/cdn/shop/files/42e74327ccce42afa9d833f4cd541377_1600x.png?v=1792191484" alt="California Snow Washed Crop">
+          </div>
+          <div class="mb-meta-top"><span>CALIFORNIA SNOW WASHED CROP</span><span class="mb-meta-cat">TOPS</span></div>
+          <div class="mb-price">$22.06</div>
+        </article>
+
+        <article class="mb-card gs-card" onclick="openPDP(8)">
+          <div class="mb-media">
+            <img src="https://tropicpacific.com/cdn/shop/products/SK1-tropic-skirt01_1600x.jpg?v=1657317718" alt="Tropic Pacific Sport Skirt">
+          </div>
+          <div class="mb-meta-top"><span>TROPIC PACIFIC SPORT SKIRT</span><span class="mb-meta-cat">COURT &amp; SKIRT</span></div>
+          <div class="mb-price">$34.00</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Stacked Category Switcher (Frame 24) -->
+    <section class="cat-split">
+      <div class="cat-stack-left">
+        <div class="cat-stack-item active" onmouseenter="swapCatPreview('https://tropicpacific.com/cdn/shop/files/TROPICAPPAREL_1600x.png?v=1791771225', this)" onclick="goCat('hoodies')">Hoodies &amp; Fleece<sup>04</sup></div>
+        <div class="cat-stack-item" onmouseenter="swapCatPreview('https://tropicpacific.com/cdn/shop/products/Soph_Tropic-200_1600x.JPG?v=1657317588', this)" onclick="goCat('swim')">Tropic Swim<sup>08</sup></div>
+        <div class="cat-stack-item" onmouseenter="swapCatPreview('https://tropicpacific.com/cdn/shop/products/SK1-tropic-skirt01_1600x.jpg?v=1657317718', this)" onclick="goCat('court')">Tennis &amp; Golf<sup>12</sup></div>
+      </div>
+      <div class="cat-split-right">
+        <img id="cat-preview-img" src="https://tropicpacific.com/cdn/shop/files/TROPICAPPAREL_1600x.png?v=1791771225" alt="Category Preview">
+      </div>
+    </section>
+
+    <!-- 4. Editorial Sentence + Half-Split Lookbook (Frame 34) -->
+    <section class="editorial-quote-band gs-reveal">
+      <div class="eq-eyebrow">FOR BEACH, COURT &amp; STREET</div>
+      <p class="eq-text">
+        When dawn patrol cools down, layer up in a <a onclick="goCat('hoodies')">430g Heavyweight Hoodie</a>. Heading straight to the sand or court? Slip into our <a onclick="goCat('swim')">Tropic Swim</a> essentials or <a onclick="goCat('court')">Sport Skirts</a>.
+      </p>
+    </section>
+
+    <section class="half-lookbook-split">
+      <div class="hl-left">
+        <img src="https://tropicpacific.com/cdn/shop/articles/TropicBrooke_541b18a4-3be7-4a3f-b4ab-f9a95a77db6e_1600x.jpg?v=1791763784" alt="Beach Volleyball Lookbook">
+      </div>
+      <div class="hl-right">
+        <article class="mb-card gs-card" onclick="openPDP(1)">
+          <div class="mb-media"><img src="https://tropicpacific.com/cdn/shop/files/aeb7291579914ae9b57ade1a1e2a1d97_1600x.png?v=1792958872" alt="Sunfade Boxy Hoodie"></div>
+          <div class="mb-meta-top"><span>SUNFADE BOXY HOODIE</span><span class="mb-meta-cat">HOODIE</span></div>
+          <div class="mb-price">$65.96</div>
+        </article>
+        <article class="mb-card gs-card" onclick="openPDP(4)">
+          <div class="mb-media"><img src="https://tropicpacific.com/cdn/shop/products/Soph_Tropic-200_1600x.JPG?v=1657317588" alt="Tropic Swim Rashguard"></div>
+          <div class="mb-meta-top"><span>TROPIC SWIM RASHGUARD</span><span class="mb-meta-cat">SWIM</span></div>
+          <div class="mb-price">$79.00</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Feature Collection Split + Craft Story (Frames 46 & 50) -->
+    <section class="feature-split">
+      <div class="fs-copy gs-reveal">
+        <h2 class="serif-h2">Coastal &amp; Event Collection</h2>
+        <p>From the Tropic Pacific Surf Series to the California IBVL Winter Series Championships—athlete-tested silhouettes built for competition and everyday wear.</p>
+        <a class="underline-cta" onclick="switchView('events', document.querySelectorAll('.view-tab')[3])">DISCOVER EVENTS</a>
+      </div>
+      <div class="fs-photo">
+        <img src="https://tropicpacific.com/cdn/shop/articles/SURFING2_814bd9ee-0635-4bea-9acb-e97cdd266059_1600x.jpg?v=1791258443" alt="Surf Series">
+      </div>
+    </section>
+
+    <section class="feature-split">
+      <div class="fs-photo">
+        <img src="https://tropicpacific.com/cdn/shop/files/about-us_fe88ae6b-851c-4904-9245-1b218d3eb03c_1600x.png?v=1652475333" alt="Southern California">
+      </div>
+      <div class="fs-story-center gs-reveal">
+        <p>Tropic Pacific and Tropic Swim are based in Southern California—island-inspired designs worn in surfing and beach volleyball competitions nationwide.</p>
+        <a class="underline-cta" onclick="switchView('about', document.querySelectorAll('.view-tab')[4])">OUR STORY</a>
+      </div>
+    </section>
+
+    <!-- 6. Horizontal Collections Strip (Frames 50 & 56) -->
+    <section class="col-strip-sec">
+      <h2 class="serif-h2 gs-reveal">Our Collections</h2>
+      <div class="col-strip-grid">
+        <div class="col-strip-card gs-card" onclick="goCat('hoodies')">
+          <img src="https://tropicpacific.com/cdn/shop/files/TROPICAPPAREL_1600x.png?v=1791771225" alt="Hoodies">
+          <div class="col-strip-overlay"><small>COLLECTION</small><h3>Hoodies &amp; Fleece</h3></div>
+        </div>
+        <div class="col-strip-card gs-card" onclick="goCat('swim')">
+          <img src="https://tropicpacific.com/cdn/shop/products/LondonLilac2_1_1600x.jpg?v=1657316844" alt="Tropic Swim">
+          <div class="col-strip-overlay"><small>COLLECTION</small><h3>Tropic Swim</h3></div>
+        </div>
+        <div class="col-strip-card gs-card" onclick="goCat('tees')">
+          <img src="https://tropicpacific.com/cdn/shop/files/01-Tshirts_Tanks-copy_c3e7b81f-b005-4315-8299-aa4f5b099c91_1600x.png?v=1659619026" alt="Tees and Crops">
+          <div class="col-strip-overlay"><small>COLLECTION</small><h3>Tees &amp; Crops</h3></div>
+        </div>
+        <div class="col-strip-card gs-card" onclick="goCat('court')">
+          <img src="https://tropicpacific.com/cdn/shop/files/02-Menu-Accesories_1600x.jpg?v=1710532964" alt="Court and Accessories">
+          <div class="col-strip-overlay"><small>COLLECTION</small><h3>Court &amp; Accessories</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Social Box (Frame 56) -->
+    <div class="social-box-wrap">
+      <div class="social-box">
+        <h3>Follow us on</h3>
+        <div class="social-links">
+          <a href="https://www.instagram.com/tropicpacificshop" target="_blank">INSTAGRAM</a>
+          <a href="https://www.facebook.com/TropicPacific" target="_blank">FACEBOOK</a>
+          <a href="https://www.pinterest.com/tropicbikini/tropic-swimwear-lifestyle/" target="_blank">PINTEREST</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 2: COLLECTION PAGE (Matches Homepage Editorial Minimalism + Tropical Tones) -->
+  <main id="view-collection" class="view-section">
+    <div class="col-banner-top" style="background: var(--tint-aqua); padding-top: 64px;">
+      <div>
+        <div class="eq-eyebrow">TROPIC PACIFIC &amp; TROPIC SWIM</div>
+        <h1 class="serif-h2" style="font-size:clamp(2.4rem, 3.8vw, 3.6rem);">All Collections</h1>
+      </div>
+      <span id="col-count" style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--coral); font-weight:600;">12 PRODUCTS</span>
+    </div>
+
+    <div class="col-filter-bar" style="background:#FFFFFF;">
+      <div class="col-tabs">
+        <button class="col-tab active" data-cat="all" onclick="filterCol('all', this)">All</button>
+        <button class="col-tab" data-cat="hoodies" onclick="filterCol('hoodies', this)">Hoodies &amp; Fleece</button>
+        <button class="col-tab" data-cat="swim" onclick="filterCol('swim', this)">Tropic Swim</button>
+        <button class="col-tab" data-cat="tees" onclick="filterCol('tees', this)">Tees, Tanks &amp; Crops</button>
+        <button class="col-tab" data-cat="shorts" onclick="filterCol('shorts', this)">Shorts &amp; Skirts</button>
+        <button class="col-tab" data-cat="court" onclick="filterCol('court', this)">Tennis &amp; Golf</button>
+        <button class="col-tab" data-cat="accessories" onclick="filterCol('accessories', this)">Accessories</button>
+      </div>
+      <select class="col-sort-select" onchange="sortProducts(this.value)">
+        <option value="featured">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+
+    <section class="sec-pad">
+      <div class="mb-grid-4" id="col-grid"></div>
+    </section>
+
+    <section class="feature-split" style="background: var(--tint-warm);">
+      <div class="fs-copy">
+        <div class="eq-eyebrow">SOUTHERN CALIFORNIA HERITAGE</div>
+        <h2 class="serif-h2">From Tropic Swim to Full Apparel</h2>
+        <p>Every piece—from Made-in-USA swimwear to 430g heavyweight hoodies—is tested in surf and beach volleyball competitions nationwide.</p>
+        <a class="underline-cta" onclick="switchView('about', document.querySelectorAll('.view-tab')[4])">READ OUR STORY</a>
+      </div>
+      <div class="fs-photo">
+        <img src="https://tropicpacific.com/cdn/shop/files/about-us_fe88ae6b-851c-4904-9245-1b218d3eb03c_1600x.png?v=1652475333" alt="Tropic Pacific Heritage">
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 3: PRODUCT PAGE (PDP — Unified Editorial & Tropical Tone) -->
+  <main id="view-pdp" class="view-section">
+    <div style="background:var(--tint-aqua); border-bottom:1px solid var(--border); padding:10px 24px; text-align:center; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600;">
+      Ships from Los Angeles &bull; 15-Day Easy Returns &amp; Exchanges
+    </div>
+    <div class="pdp-wrap" style="padding-top:48px;">
+      <div class="pdp-gallery">
+        <div class="pdp-thumbs">
+          <div class="pdp-thumb active" onclick="swapThumb(this.querySelector('img').src, this)"><img id="thumb-0" src="https://tropicpacific.com/cdn/shop/files/21e090eabdde4d738acf1f6ccc34399d_1600x.png?v=1792958841" alt="1"></div>
+          <div class="pdp-thumb" onclick="swapThumb(this.querySelector('img').src, this)"><img src="https://tropicpacific.com/cdn/shop/files/aeb7291579914ae9b57ade1a1e2a1d97_1600x.png?v=1792958872" alt="2"></div>
+          <div class="pdp-thumb" onclick="swapThumb(this.querySelector('img').src, this)"><img src="https://tropicpacific.com/cdn/shop/files/about-us_fe88ae6b-851c-4904-9245-1b218d3eb03c_1600x.png?v=1652475333" alt="3"></div>
+        </div>
+        <div class="pdp-main"><img id="pdp-img" src="https://tropicpacific.com/cdn/shop/files/21e090eabdde4d738acf1f6ccc34399d_1600x.png?v=1792958841" alt="Product"></div>
+      </div>
+
+      <div class="pdp-box">
+        <div class="eq-eyebrow" id="pdp-cat">HOODIES &amp; FLEECE</div>
+        <h1 class="pdp-title" id="pdp-title">Tropic Surf Heavyweight Hoodie</h1>
+        <div class="pdp-price" id="pdp-price" style="color:var(--coral); font-weight:600;">$57.94</div>
+        <p class="pdp-desc" id="pdp-desc">Crafted from a premium 430g heavyweight cotton blend fabric, this hoodie delivers exceptional warmth, structure, and long-lasting durability.</p>
+        <div>
+          <div class="eq-eyebrow" style="margin-bottom:8px;">Size: <span id="size-label">M</span></div>
+          <div class="size-row">
+            <button class="size-btn" onclick="pickSize('XS', this)">XS</button>
+            <button class="size-btn" onclick="pickSize('S', this)">S</button>
+            <button class="size-btn active" onclick="pickSize('M', this)">M</button>
+            <button class="size-btn" onclick="pickSize('L', this)">L</button>
+            <button class="size-btn" onclick="pickSize('XL', this)">XL</button>
+          </div>
+        </div>
+        <button class="btn-sharp" id="atc-btn" style="width:100%; padding:16px;" onclick="addToCart()">ADD TO BAG</button>
+        <div style="background:var(--tint-warm); border:1px solid var(--border); padding:12px 14px; font-size:11.5px; color:var(--muted);">
+          &#10003; Free US shipping over $125 &bull; Easy 15-day size exchanges
+        </div>
+        <div class="pdp-acc">
+          <details open><summary>Details &amp; Care <span>&minus;</span></summary><p id="pdp-acc-desc">Designed in Southern California. Worn in surfing and beach volleyball competitions nationwide.</p></details>
+          <details><summary>Shipping &amp; 15-Day Returns <span>+</span></summary><p>Returns or exchanges are accepted within 15 days of delivery. Ships from Los Angeles.</p></details>
+          <details><summary>Wholesale &amp; Event Merch <span>+</span></summary><p>Contact info@tropicpacific.com for retail stockists and tournament merchandise.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <section class="sec-pad" style="border-top:1px solid var(--border); background:var(--tint-aqua);">
+      <div class="sec-head-row"><h2 class="serif-h2">Complete the Look</h2><a class="view-all-link" onclick="goCat('all')">VIEW ALL</a></div>
+      <div class="mb-grid-4" id="pdp-related"></div>
+    </section>
+  </main>
+
+  <!-- VIEW 4: EVENTS (Full Editorial Split + Badges) -->
+  <main id="view-events" class="view-section">
+    <div class="col-banner-top" style="background:var(--tint-aqua); padding-top:64px;">
+      <div><div class="eq-eyebrow">CALIFORNIA &bull; HAWAII &bull; CARIBBEAN</div><h1 class="serif-h2" style="font-size:clamp(2.4rem, 3.8vw, 3.6rem);">Tropic Pacific Sports Events</h1></div>
+      <span style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--coral); font-weight:600;">SURF &amp; BEACH VOLLEYBALL</span>
+    </div>
+
+    <section class="half-lookbook-split" style="border-top:none;">
+      <div class="hl-left"><img src="https://tropicpacific.com/cdn/shop/articles/TropicBrooke_541b18a4-3be7-4a3f-b4ab-f9a95a77db6e_1600x.jpg?v=1791763784" alt="IBVL"></div>
+      <div class="fs-copy">
+        <div class="eq-eyebrow">OCTOBER 05, 2026 &bull; BEACH VOLLEYBALL</div>
+        <h2 class="serif-h2">California IBVL Winter Series Championships</h2>
+        <p>Tropic Pacific and Tropic Swim partner with surf and beach volleyball organizations nationwide—including the Tropic Pacific Beach Games, The National Classic, Pan Pacific Beach Volleyball Championships, and Saint Barthélemy Open.</p>
+        <a class="underline-cta" onclick="goCat('swim')">SHOP COMPETITION SWIM</a>
+      </div>
+    </section>
+
+    <section class="feature-split" style="background:var(--tint-warm);">
+      <div class="fs-copy">
+        <div class="eq-eyebrow">OCTOBER 01, 2026 &bull; SURFING</div>
+        <h2 class="serif-h2">Tropic Pacific Surf Series</h2>
+        <p>Celebrating Southern California surf culture with athlete-tested UPF rashguards and 430g heavyweight post-heat hoodies.</p>
+        <a class="underline-cta" onclick="goCat('hoodies')">SHOP SURF HOODIES</a>
+      </div>
+      <div class="fs-photo"><img src="https://tropicpacific.com/cdn/shop/articles/SURFING2_814bd9ee-0635-4bea-9acb-e97cdd266059_1600x.jpg?v=1791258443" alt="Surf Series"></div>
+    </section>
+
+    <div class="sec-pad" style="border-top:1px solid var(--border); text-align:center;">
+      <div class="eq-eyebrow" style="margin-bottom:20px;">PARTNER CHAMPIONSHIPS &amp; TOURS</div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:36px;">
+        <img src="https://tropicpacific.com/cdn/shop/files/PanPacificBeachVoleyball_1600x.png?v=1791761249" alt="Pan Pacific" style="height:74px;">
+        <img src="https://tropicpacific.com/cdn/shop/files/TropicPacificSurfSeriesCOPY_05776639-9115-4c90-afe6-25bc81b329ed_1600x.jpg?v=1768455682" alt="Surf Series" style="height:74px;">
+        <img src="https://tropicpacific.com/cdn/shop/files/California_beach_volleyball_championship_badge_1600x.png?v=1791224392" alt="CA Beach Volleyball" style="height:74px;">
+        <img src="https://tropicpacific.com/cdn/shop/files/TropicSwimStBart_1600x.png?v=1768512672" alt="St Bart" style="height:74px;">
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 5: ABOUT / THE LABEL -->
+  <main id="view-about" class="view-section">
+    <div class="col-banner-top" style="background:var(--tint-warm); padding-top:64px;">
+      <div><div class="eq-eyebrow">THE LABEL</div><h1 class="serif-h2" style="font-size:clamp(2.4rem, 3.8vw, 3.6rem);">What is Tropic Pacific?</h1></div>
+    </div>
+    <div class="feature-split" style="border-top:none;">
+      <div class="fs-copy">
+        <div class="eq-eyebrow">OUR STORY</div>
+        <h2 class="serif-h2">From Tropic Swim to Southern California Lifestyle Apparel</h2>
+        <p>Originally founded as Tropic Swim, our Southern California brand creates island-inspired designs for beach enthusiasts everywhere. Our swimwear and apparel are worn at local and national beach volleyball tournaments and competitive surfing events.</p>
+        <p>Today, Tropic Pacific is expanding beyond swimwear into 430g heavyweight hoodies, sunfade boxy pullovers, tees, crops, sport skirts, and an upcoming tennis &amp; golf line.</p>
+        <a class="underline-cta" onclick="goCat('all')">EXPLORE ALL COLLECTIONS</a>
+      </div>
+      <div class="fs-photo"><img src="https://tropicpacific.com/cdn/shop/files/about-us_fe88ae6b-851c-4904-9245-1b218d3eb03c_1600x.png?v=1652475333" alt="About Tropic Pacific"></div>
+    </div>
+  </main>
+
+  <!-- GIANT WORDMARK FOOTER (Exact Frame 61 Replica) -->
+  <footer class="mb-footer">
+    <div class="giant-wordmark">tropic<span style="color:var(--coral);">&amp;</span>pacific</div>
+    <div class="footer-cols-wrap">
+      <p class="footer-bio">
+        Tropic Pacific and Tropic Swim are based in Southern California with island-inspired designs for beach enthusiasts everywhere. From Made-in-USA swimwear to 430g heavyweight hoodies and upcoming tennis &amp; golf lines.
+      </p>
+      <div class="footer-col">
+        <h4>About</h4>
+        <a onclick="switchView('about', document.querySelectorAll('.view-tab')[4])">About Us</a>
+        <a onclick="switchView('events', document.querySelectorAll('.view-tab')[3])">Sports Events</a>
+        <a onclick="goCat('all')">Collections</a>
+        <a onclick="goCat('court')">Tennis &amp; Golf</a>
+      </div>
+      <div class="footer-col">
+        <h4>Service</h4>
+        <a>info@tropicpacific.com</a>
+        <a>Shipping &amp; Dispatch</a>
+        <a>15-Day Returns</a>
+        <a>Size Guide</a>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <div>VISA &bull; MASTERCARD &bull; PAYPAL &bull; APPLE PAY</div>
+      <div>&copy; TROPIC PACIFIC &mdash; 2026</div>
+    </div>
+  </footer>
+
+  <div class="floating-switcher">
+    <button class="view-tab active" onclick="switchView('home', this)">Homepage</button>
+    <button class="view-tab" onclick="switchView('collection', this)">Collection</button>
+    <button class="view-tab" onclick="switchView('pdp', this)">Product</button>
+    <button class="view-tab" onclick="switchView('events', this)">Events</button>
+    <button class="view-tab" onclick="switchView('about', this)">About</button>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { title: "Tropic Surf 430g Hoodie", price: 57.94, cat: "hoodies", catLabel: "Hoodie", badge: "NEW", desc: "Crafted from a premium 430g heavyweight cotton blend fabric for warmth, structure, and durability.", img: "https://tropicpacific.com/cdn/shop/files/21e090eabdde4d738acf1f6ccc34399d_1600x.png?v=1792958841" },
+      { title: "California Sunfade Hoodie", price: 65.96, cat: "hoodies", catLabel: "Hoodie", badge: "NEW", desc: "Unisex boxy pullover hoodie with drop shoulders and sunfade washed finish.", img: "https://tropicpacific.com/cdn/shop/files/aeb7291579914ae9b57ade1a1e2a1d97_1600x.png?v=1792958872" },
+      { title: "Triangle Bikini Top", price: 49.00, cat: "swim", catLabel: "Tropic Swim", badge: "NEW", desc: "Classic triangle bikini top made in the USA from 100% Nylon Lycra.", img: "https://tropicpacific.com/cdn/shop/products/LondonLilac2_1_1600x.jpg?v=1657316844" },
+      { title: "Brazilian Bikini Bottom", price: 79.00, cat: "swim", catLabel: "Tropic Swim", badge: "", desc: "Classic Tropic Pacific sport bottom with a Brazilian cut, Made in the USA.", img: "https://tropicpacific.com/cdn/shop/products/Soph_Tropic-269_1600x.JPG?v=1657317176" },
+      { title: "Tropic Swim Rashguard", price: 79.00, cat: "swim", catLabel: "Tropic Swim", badge: "", desc: "Long-sleeved cropped rashguard perfect for surfing and beach volleyball. Made in the USA.", img: "https://tropicpacific.com/cdn/shop/products/Soph_Tropic-200_1600x.JPG?v=1657317588" },
+      { title: "Tropic Swim Tank Top", price: 19.00, cat: "tees", catLabel: "Tops", badge: "", desc: "Open-side reversible athletic tank top.", img: "https://tropicpacific.com/cdn/shop/products/AlexsaRPV2015Tropic_129_1600x.JPG?v=1657316601" },
+      { title: "California Snow Washed Crop", price: 22.06, cat: "tees", catLabel: "Tops", badge: "NEW", desc: "Streetwear washed crop top with a flattering coastal cut.", img: "https://tropicpacific.com/cdn/shop/files/42e74327ccce42afa9d833f4cd541377_1600x.png?v=1792191484" },
+      { title: "Pan Pacific Event Tee", price: 23.94, cat: "tees", catLabel: "Tops", badge: "", desc: "100% cotton oversized silhouette event tee.", img: "https://tropicpacific.com/cdn/shop/files/3b5609059ef14554920117354f54c7dc_1600x.png?v=1792216324" },
+      { title: "Tropic Pacific Sport Skirt", price: 34.00, cat: "court", catLabel: "Court & Skirt", badge: "", desc: "Sport skirt with attached boy short. Made in the USA.", img: "https://tropicpacific.com/cdn/shop/products/SK1-tropic-skirt01_1600x.jpg?v=1657317718" },
+      { title: "High Waist Biker Shorts", price: 27.00, cat: "shorts", catLabel: "Shorts", badge: "", desc: "Breathable high-waist biker shorts with pockets.", img: "https://tropicpacific.com/cdn/shop/products/3fa50c24117441fa8cfb4927045e6e5d-Min_1600x.jpg?v=1696636000" },
+      { title: "Tropic Pacific Cap", price: 32.95, cat: "accessories", catLabel: "Accessories", badge: "", desc: "Bio-washed chino twill cap with faux leather patch.", img: "https://tropicpacific.com/cdn/shop/files/18255164637867583336_2048_1600x.jpg?v=1692322828" },
+      { title: "Roseland Sun Eyewear", price: 400.00, cat: "accessories", catLabel: "Accessories", badge: "", desc: "Signature sunglasses with modern wing detail.", img: "https://tropicpacific.com/cdn/shop/files/ROSELAND_PCH_S_1600x.jpg?v=1782954398" }
+    ];
+
+    function renderCards(list, targetId) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      el.innerHTML = list.map((p) => {
+        const idx = PRODUCTS.indexOf(p);
+        return `
+          <article class="mb-card" data-cat="${p.cat}" data-price="${p.price}" onclick="openPDP(${idx})">
+            <div class="mb-media">
+              <img src="${p.img}" alt="${p.title}">
+              ${p.badge ? `<span class="mb-new-tag">${p.badge}</span>` : ''}
+            </div>
+            <div class="mb-meta-top"><span>${p.title}</span><span class="mb-meta-cat">${p.catLabel}</span></div>
+            <div class="mb-price">$${p.price.toFixed(2)}</div>
+          </article>
+        `;
+      }).join('');
+    }
+    renderCards(PRODUCTS, 'col-grid');
+    renderCards([PRODUCTS[1], PRODUCTS[2], PRODUCTS[8], PRODUCTS[10]], 'pdp-related');
+
+    const headerWrap = document.getElementById('header-wrap');
+    const panels = document.querySelectorAll('.mega-panel');
+    let cart = 0;
+
+    function updateHeader(viewId) {
+      const scrolled = window.scrollY >= 32;
+      headerWrap.classList.remove('overlay-top', 'scrolled', 'solid');
+      if (viewId === 'home' && !scrolled) headerWrap.classList.add('overlay-top');
+      else if (viewId === 'home') headerWrap.classList.add('scrolled');
+      else headerWrap.classList.add('solid');
+    }
+    window.addEventListener('scroll', () => {
+      if (document.getElementById('view-home').classList.contains('active')) updateHeader('home');
+    });
+
+    function openMega(type, el) {
+      closeAllMega();
+      if (el) el.classList.add('active-pill');
+      headerWrap.classList.add('mega-open');
+      const target = document.getElementById('mega-' + type);
+      if (target) target.classList.add('open');
+    }
+    function closeAllMega() {
+      document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active-pill'));
+      headerWrap.classList.remove('mega-open');
+      panels.forEach(p => p.classList.remove('open'));
+    }
+
+    function switchView(viewId, tabEl) {
+      closeAllMega();
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('view-' + viewId).classList.add('active');
+      document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+      if (tabEl) tabEl.classList.add('active');
+      window.scrollTo(0, 0);
+      updateHeader(viewId);
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }
+
+    function goCat(cat) {
+      switchView('collection', document.querySelectorAll('.view-tab')[1]);
+      const btn = document.querySelector(`.col-tab[data-cat="${cat}"]`);
+      if (btn) filterCol(cat, btn);
+    }
+
+    function filterCol(cat, btn) {
+      document.querySelectorAll('.col-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      let count = 0;
+      document.querySelectorAll('#col-grid .mb-card').forEach(c => {
+        const show = (cat === 'all' || c.dataset.cat === cat || (cat === 'shorts' && c.dataset.cat === 'court'));
+        c.style.display = show ? 'block' : 'none';
+        if (show) count++;
+      });
+      document.getElementById('col-count').textContent = `${count} PRODUCT${count === 1 ? '' : 'S'}`;
+    }
+
+    function sortProducts(mode) {
+      const grid = document.getElementById('col-grid');
+      const cards = Array.from(grid.querySelectorAll('.mb-card'));
+      cards.sort((a, b) => mode === 'low' ? a.dataset.price - b.dataset.price : mode === 'high' ? b.dataset.price - a.dataset.price : 0);
+      cards.forEach(c => grid.appendChild(c));
+    }
+
+    function swapCatPreview(src, el) {
+      document.getElementById('cat-preview-img').src = src;
+      document.querySelectorAll('.cat-stack-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function openPDP(idx) {
+      const p = PRODUCTS[idx] || PRODUCTS[0];
+      document.getElementById('pdp-img').src = p.img;
+      document.getElementById('thumb-0').src = p.img;
+      document.getElementById('pdp-title').textContent = p.title;
+      document.getElementById('pdp-cat').textContent = p.catLabel.toUpperCase();
+      document.getElementById('pdp-price').textContent = '$' + p.price.toFixed(2);
+      document.getElementById('pdp-desc').textContent = p.desc;
+      document.getElementById('pdp-acc-desc').textContent = p.desc;
+      switchView('pdp', document.querySelectorAll('.view-tab')[2]);
+    }
+
+    function swapThumb(src, el) {
+      document.getElementById('pdp-img').src = src;
+      document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function pickSize(s, btn) {
+      document.getElementById('size-label').textContent = s;
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function addToCart() {
+      cart++;
+      document.getElementById('bag-count').textContent = cart;
+      document.getElementById('atc-btn').textContent = `ADDED TO BAG (${cart})`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof gsap === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.gs-hero', { y: 24, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', clearProps: 'transform' });
+      gsap.utils.toArray('.gs-reveal').forEach(el => {
+        gsap.fromTo(el, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      });
+      document.querySelectorAll('.mb-grid-4, .hl-right, .col-strip-grid').forEach(grid => {
+        const cards = grid.querySelectorAll('.gs-card');
+        if (!cards.length) return;
+        gsap.fromTo(cards, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, stagger: 0.1, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: grid, start: 'top 86%', once: true } });
+      });
+
+      // Auto-cutting Multi-Edit Hero Reel
+      const reelVideos = document.querySelectorAll('.hero-reel-video');
+      const reelBars = document.querySelectorAll('.reel-bar');
+      const reelLabel = document.getElementById('reel-label');
+      if (reelVideos.length) {
+        let reelIdx = 0;
+        setInterval(() => {
+          reelVideos[reelIdx].classList.remove('active');
+          reelBars[reelIdx].classList.remove('active');
+          reelIdx = (reelIdx + 1) % reelVideos.length;
+          reelVideos[reelIdx].classList.add('active');
+          reelBars[reelIdx].classList.add('active');
+          if (reelLabel) reelLabel.textContent = reelVideos[reelIdx].dataset.label;
+        }, 3200);
+      }
+    });
+  </script>
+</body>
+</html>
